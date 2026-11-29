@@ -1,67 +1,72 @@
-# Simple Login and Registration System
+# Login and Registration System
 
-## Project Overview
-This is a beginner-friendly project demonstrating a basic Login and Registration System. 
-The project features two completely separate components:
-1. **Frontend**: A mock UI built with HTML, CSS, and JavaScript.
-2. **Backend**: A working logic application built in C++.
-
-> **Important**: As per the requirements, there are no APIs connecting the frontend and backend. They are completely separate entities. The frontend simulates the UI validation, and the backend console application handles the actual logic and file storage.
+## Overview
+This project now uses a C++ backend to handle real registration and login requests from the existing HTML, CSS, and JavaScript frontend. The UI and styling remain the same; only the JavaScript now sends requests to the backend.
 
 ## Project Structure
-- `index.html`: The structure of the login and registration page.
-- `style.css`: Basic styling to make the UI look clean and presentable.
-- `script.js`: JavaScript logic to validate empty fields and show UI messages.
-- `login_system.cpp`: The C++ backend logic that actually handles the file storage, user registration, and authentication.
-- `users.txt`: A simple text database file where credentials are saved by the C++ program.
+- `index.html`: The existing frontend page.
+- `style.css`: Existing styling.
+- `script.js`: Frontend logic that sends login and registration requests to the C++ backend.
+- `login_system.cpp`: The C++ backend server that listens on port 8080 and stores users in `users.txt`.
+- `users.txt`: Text file used as a simple beginner-friendly database.
+- `Makefile`: Helper commands to compile and run the backend.
 
----
+## How It Works
+1. The browser opens `index.html`.
+2. The user submits either the login form or the registration form.
+3. JavaScript sends the submitted values to the C++ backend using HTTP POST requests.
+4. The C++ backend validates the input and either:
+   - saves the new user to `users.txt`, or
+   - checks the existing credentials and allows login.
+5. A success or error message is shown back in the browser.
 
-## How It Works (Step-by-Step)
+## Backend Features
+- User registration
+- User login
+- Duplicate username detection
+- Invalid credential error messages
+- Input validation
+- File-based storage using `fstream`
 
-### Frontend (HTML/CSS/JS)
-1. The user opens `index.html` in a web browser.
-2. They see a form for Login and another for Registration.
-3. If they leave any field empty and click submit, the `script.js` catches it and shows an error message.
-4. Because there is no backend API connected, valid inputs will simply show a success message on the screen, simulating the UI behavior.
+## Running the Backend
+You need a C++ compiler such as `g++`.
 
-### Backend (C++)
-1. The C++ program runs in a terminal/console.
-2. It displays a menu asking the user to either `Register` (1), `Login` (2), or `Exit` (3).
-3. **Registration Logic**:
-   - Asks for a username and password.
-   - Opens `users.txt` in read mode (`ifstream`) to check if the username already exists.
-   - If it exists, it shows an error.
-   - If it is unique, it opens `users.txt` in append mode (`ofstream` with `ios::app`) and saves `username password` on a new line.
-4. **Login Logic**:
-   - Asks for a username and password.
-   - Opens `users.txt` in read mode.
-   - Loops through each line checking if the inputted username and password match any saved record.
-   - If they match, it prints a success message. If not, it prints an invalid credentials message.
+### 1) Compile the backend
+```bash
+make
+```
 
-### File Handling Concept Used
-We used simple text file storage using the C++ `<fstream>` library:
-- **`ifstream` (Input File Stream)**: Used to read data from `users.txt` to verify logins and check for duplicate usernames.
-- **`ofstream` (Output File Stream)**: Used to write data to `users.txt`. We open it with `ios::app` (append mode) so that new users are added to the end of the file instead of overwriting existing users.
+### 2) Start the backend server
+```bash
+./login_system
+```
 
----
+The backend will start and print:
+```bash
+C++ backend listening at http://127.0.0.1:8080
+```
 
-## How to Run the Project
+## Running the Frontend
+Open `index.html` in your browser.
 
-### Running the Frontend
-1. Locate the `index.html` file in your project folder.
-2. Double-click it, or right-click and open it in any modern web browser (Chrome, Firefox, Safari).
-3. Try entering empty/filled values to test the JavaScript validation.
+Make sure the C++ backend is already running before you submit the forms.
 
-### Running the Backend (C++)
-To run the C++ logic, you will need a C++ compiler (like g++) installed on your computer.
-1. Open your terminal or command prompt.
-2. Navigate to the project folder where `login_system.cpp` is located.
-3. Compile the code using the following command:
-   ```bash
-   g++ login_system.cpp -o login_system
-   ```
-4. Run the compiled program:
-   - On Windows: `login_system.exe`
-   - On Mac/Linux: `./login_system`
-5. Follow the on-screen menu to register and login users!
+## Manual API Test
+You can also test the backend directly with `curl`:
+
+### Register a user
+```bash
+curl -X POST http://127.0.0.1:8080/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"demo","password":"1234"}'
+```
+
+### Login a user
+```bash
+curl -X POST http://127.0.0.1:8080/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"demo","password":"1234"}'
+```
+
+## Why a Small C++ HTTP Server Was Used
+A full web framework was not required for this beginner project. A simple HTTP server built with standard C++ sockets keeps the project dependency-free and easy to understand, while still letting the browser communicate with the backend.

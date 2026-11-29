@@ -1,2 +1,4 @@
 admin 1234
 testuser password123
+demo 1234
+demo3 1234

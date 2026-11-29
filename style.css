@@ -15,6 +15,16 @@ body {
     height: 100vh;
 }
 
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover,
+a:visited {
+    color: #0056b3;
+}
+
 /* Main container styling */
 .container {
     background-color: #ffffff;
