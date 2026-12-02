@@ -7,8 +7,8 @@ This project now uses a C++ backend to handle real registration and login reques
 - `index.html`: The existing frontend page.
 - `style.css`: Existing styling.
 - `script.js`: Frontend logic that sends login and registration requests to the C++ backend.
-- `login_system.cpp`: The C++ backend server that listens on port 8080 and stores users in `users.txt`.
-- `users.txt`: Text file used as a simple beginner-friendly database.
+- `login_system.cpp`: The C++ backend server that listens on port 8080 and stores users in `users.txt` using salted PBKDF2-HMAC-SHA256 hashes (via macOS CommonCrypto).
+- `users.txt`: Text file storing `<username> pbkdf2$<saltHex>$<hashHex>` records (with fallback verification for legacy lines).
 - `Makefile`: Helper commands to compile and run the backend.
 
 ## How It Works
